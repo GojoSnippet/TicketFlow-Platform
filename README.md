@@ -26,7 +26,7 @@ The platform handles the complete ticket booking lifecycle - from user registrat
 
 ## Architecture
 
-![System Architecture](architect.jpg)
+![System Architecture](architecture-drawio.svg)
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌─────────────────────────────────────┐

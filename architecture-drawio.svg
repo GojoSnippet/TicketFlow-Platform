@@ -1,0 +1,208 @@
+<svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Grid pattern like draw.io -->
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e0e6ed" stroke-width="0.5"/>
+    </pattern>
+    
+    <!-- Arrows -->
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#505050"/>
+    </marker>
+    <marker id="arrowLight" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#909090"/>
+    </marker>
+  </defs>
+
+  <!-- Background with grid -->
+  <rect width="100%" height="100%" fill="#f5f7fa"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- Section Labels -->
+  <text x="90" y="30" text-anchor="middle" fill="#7a8ca0" font-size="11" font-weight="600">ENTRY</text>
+  <text x="260" y="30" text-anchor="middle" fill="#7a8ca0" font-size="11" font-weight="600">GATEWAY</text>
+  <text x="460" y="30" text-anchor="middle" fill="#7a8ca0" font-size="11" font-weight="600">SERVICES</text>
+  <text x="640" y="30" text-anchor="middle" fill="#7a8ca0" font-size="11" font-weight="600">EVENT BUS</text>
+  <text x="880" y="30" text-anchor="middle" fill="#7a8ca0" font-size="11" font-weight="600">CONSUMERS &amp; DATA</text>
+
+  <!-- ========== CONNECTIONS ========== -->
+  
+  <!-- Client → NGINX → Gateway -->
+  <path d="M 130 280 L 175 280" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 265 280 L 315 280" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Gateway to Services -->
+  <path d="M 395 260 L 420 260 L 420 140 L 455 140" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 395 280 L 455 280" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 395 300 L 420 300 L 420 360 L 455 360" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 395 300 L 420 300 L 420 440 L 455 440" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Services to Kafka -->
+  <path d="M 535 140 L 570 140 L 570 240 L 615 240" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 535 280 L 615 280" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 535 360 L 570 360 L 570 300 L 615 300" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 535 440 L 570 440 L 570 320 L 615 320" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Kafka to consumers -->
+  <path d="M 695 250 L 730 250 L 730 120 L 795 120" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 695 270 L 730 270 L 730 200 L 795 200" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 695 290 L 730 290 L 730 350 L 935 350" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Saga to MySQL -->
+  <path d="M 875 120 L 910 120 L 910 330 L 935 330" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Discovery connections (dashed) -->
+  <path d="M 260 175 L 260 225" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+  <path d="M 220 150 L 190 150 L 190 250 L 215 250" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+  <path d="M 300 145 L 340 145 L 340 250 L 355 250" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+  <path d="M 300 155 L 430 115 L 455 115" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+  <path d="M 300 160 L 430 255 L 455 255" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+  <path d="M 300 165 L 430 335 L 455 335" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+  <path d="M 300 170 L 430 415 L 455 415" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrowLight)"/>
+
+  <!-- Redis connections -->
+  <path d="M 535 385 L 560 385 L 560 470 L 935 470" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 535 465 L 560 465 L 560 490 L 935 490" stroke="#505050" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- ========== COMPONENTS ========== -->
+
+  <!-- Client -->
+  <g>
+    <rect x="50" y="250" width="80" height="60" rx="3" fill="#ffffff" stroke="#505050" stroke-width="1.5"/>
+    <text x="90" y="285" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="500">Client</text>
+  </g>
+
+  <!-- NGINX -->
+  <g>
+    <rect x="175" y="240" width="90" height="80" rx="3" fill="#f5deb3" stroke="#505050" stroke-width="1.5"/>
+    <text x="220" y="275" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="600">NGINX</text>
+    <text x="220" y="295" text-anchor="middle" fill="#505050" font-size="10">Edge Layer</text>
+  </g>
+
+  <!-- Consul -->
+  <g>
+    <rect x="210" y="100" width="100" height="75" rx="3" fill="#e6d5f2" stroke="#505050" stroke-width="1.5"/>
+    <text x="260" y="135" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="600">Consul</text>
+    <text x="260" y="155" text-anchor="middle" fill="#505050" font-size="10">Service Discovery</text>
+  </g>
+
+  <!-- API Gateway -->
+  <g>
+    <rect x="315" y="240" width="80" height="80" rx="3" fill="#b3d9ff" stroke="#505050" stroke-width="1.5"/>
+    <text x="355" y="272" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="600">API</text>
+    <text x="355" y="288" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="600">Gateway</text>
+    <text x="355" y="307" text-anchor="middle" fill="#505050" font-size="9">Spring Cloud</text>
+  </g>
+
+  <!-- User Service -->
+  <g>
+    <rect x="455" y="105" width="80" height="60" rx="3" fill="#c8e6c9" stroke="#505050" stroke-width="1.5"/>
+    <text x="495" y="132" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">User</text>
+    <text x="495" y="148" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Service</text>
+  </g>
+
+  <!-- Ticket Service -->
+  <g>
+    <rect x="455" y="245" width="80" height="70" rx="3" fill="#ffe0b2" stroke="#505050" stroke-width="1.5"/>
+    <text x="495" y="272" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="600">Ticket</text>
+    <text x="495" y="288" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="600">Service</text>
+    <text x="495" y="305" text-anchor="middle" fill="#505050" font-size="9">CQRS</text>
+  </g>
+
+  <!-- Payment Service -->
+  <g>
+    <rect x="455" y="330" width="80" height="60" rx="3" fill="#c8e6c9" stroke="#505050" stroke-width="1.5"/>
+    <text x="495" y="357" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Payment</text>
+    <text x="495" y="373" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Service</text>
+  </g>
+
+  <!-- Inventory Service -->
+  <g>
+    <rect x="455" y="410" width="80" height="60" rx="3" fill="#c8e6c9" stroke="#505050" stroke-width="1.5"/>
+    <text x="495" y="437" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Inventory</text>
+    <text x="495" y="453" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Service</text>
+  </g>
+
+  <!-- Kafka -->
+  <g>
+    <rect x="615" y="210" width="80" height="130" rx="3" fill="#ffccbc" stroke="#505050" stroke-width="1.5"/>
+    <text x="655" y="255" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="600">Kafka</text>
+    <text x="655" y="275" text-anchor="middle" fill="#505050" font-size="10">Event</text>
+    <text x="655" y="290" text-anchor="middle" fill="#505050" font-size="10">Backbone</text>
+    <line x1="630" y1="310" x2="680" y2="310" stroke="#909090" stroke-width="1.5"/>
+    <line x1="630" y1="320" x2="680" y2="320" stroke="#909090" stroke-width="1.5"/>
+    <line x1="630" y1="330" x2="680" y2="330" stroke="#909090" stroke-width="1.5"/>
+  </g>
+
+  <!-- Saga Orchestrator -->
+  <g>
+    <rect x="795" y="90" width="80" height="60" rx="3" fill="#f8bbd9" stroke="#505050" stroke-width="1.5"/>
+    <text x="835" y="117" text-anchor="middle" fill="#1a1a1a" font-size="10" font-weight="500">Saga</text>
+    <text x="835" y="132" text-anchor="middle" fill="#1a1a1a" font-size="10" font-weight="500">Orchestrator</text>
+  </g>
+
+  <!-- Notification -->
+  <g>
+    <rect x="795" y="170" width="80" height="60" rx="3" fill="#c8e6c9" stroke="#505050" stroke-width="1.5"/>
+    <text x="835" y="205" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Notification</text>
+  </g>
+
+  <!-- Elasticsearch -->
+  <g>
+    <ellipse cx="975" cy="210" rx="40" ry="12" fill="#fff9c4" stroke="#505050" stroke-width="1.5"/>
+    <rect x="935" y="210" width="80" height="40" fill="#fff9c4"/>
+    <line x1="935" y1="210" x2="935" y2="250" stroke="#505050" stroke-width="1.5"/>
+    <line x1="1015" y1="210" x2="1015" y2="250" stroke="#505050" stroke-width="1.5"/>
+    <ellipse cx="975" cy="250" rx="40" ry="12" fill="#fff9c4" stroke="#505050" stroke-width="1.5"/>
+    <text x="975" y="235" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Elastic</text>
+  </g>
+
+  <!-- MySQL -->
+  <g>
+    <ellipse cx="975" cy="310" rx="40" ry="12" fill="#b3e5fc" stroke="#505050" stroke-width="1.5"/>
+    <rect x="935" y="310" width="80" height="50" fill="#b3e5fc"/>
+    <line x1="935" y1="310" x2="935" y2="360" stroke="#505050" stroke-width="1.5"/>
+    <line x1="1015" y1="310" x2="1015" y2="360" stroke="#505050" stroke-width="1.5"/>
+    <ellipse cx="975" cy="360" rx="40" ry="12" fill="#b3e5fc" stroke="#505050" stroke-width="1.5"/>
+    <text x="975" y="340" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">MySQL</text>
+  </g>
+
+  <!-- Redis -->
+  <g>
+    <ellipse cx="975" cy="430" rx="40" ry="12" fill="#ffcdd2" stroke="#505050" stroke-width="1.5"/>
+    <rect x="935" y="430" width="80" height="50" fill="#ffcdd2"/>
+    <line x1="935" y1="430" x2="935" y2="480" stroke="#505050" stroke-width="1.5"/>
+    <line x1="1015" y1="430" x2="1015" y2="480" stroke="#505050" stroke-width="1.5"/>
+    <ellipse cx="975" cy="480" rx="40" ry="12" fill="#ffcdd2" stroke="#505050" stroke-width="1.5"/>
+    <text x="975" y="460" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="500">Redis</text>
+  </g>
+
+  <!-- ========== LEGEND ========== -->
+  <g transform="translate(50, 560)">
+    <rect x="-10" y="-20" width="1020" height="50" rx="3" fill="#ffffff" fill-opacity="0.7"/>
+    
+    <line x1="0" y1="0" x2="30" y2="0" stroke="#505050" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="40" y="4" fill="#505050" font-size="10">Request Flow</text>
+    
+    <line x1="150" y1="0" x2="180" y2="0" stroke="#909090" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrowLight)"/>
+    <text x="190" y="4" fill="#505050" font-size="10">Service Discovery</text>
+    
+    <rect x="330" y="-8" width="16" height="16" rx="2" fill="#b3d9ff" stroke="#505050" stroke-width="1"/>
+    <text x="355" y="4" fill="#505050" font-size="10">Gateway</text>
+    
+    <rect x="430" y="-8" width="16" height="16" rx="2" fill="#c8e6c9" stroke="#505050" stroke-width="1"/>
+    <text x="455" y="4" fill="#505050" font-size="10">Service</text>
+    
+    <rect x="520" y="-8" width="16" height="16" rx="2" fill="#ffccbc" stroke="#505050" stroke-width="1"/>
+    <text x="545" y="4" fill="#505050" font-size="10">Messaging</text>
+    
+    <rect x="620" y="-8" width="16" height="16" rx="2" fill="#e6d5f2" stroke="#505050" stroke-width="1"/>
+    <text x="645" y="4" fill="#505050" font-size="10">Discovery</text>
+    
+    <ellipse cx="738" cy="0" rx="12" ry="8" fill="#b3e5fc" stroke="#505050" stroke-width="1"/>
+    <text x="758" y="4" fill="#505050" font-size="10">Database</text>
+    
+    <ellipse cx="848" cy="0" rx="12" ry="8" fill="#ffcdd2" stroke="#505050" stroke-width="1"/>
+    <text x="868" y="4" fill="#505050" font-size="10">Cache</text>
+  </g>
+</svg>
